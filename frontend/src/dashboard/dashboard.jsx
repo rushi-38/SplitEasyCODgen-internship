@@ -1,4 +1,4 @@
-import "../app.css";
+import "../App.css";
 
 import Cards from "./cards";
 import Welcomesection from "./welcomesection";
