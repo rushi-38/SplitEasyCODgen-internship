@@ -4,7 +4,7 @@ import Groupcard from "./groupcard";
 function Grouppage(){
     return(
         <>
-         <Creategroup/>
+       
         <Groupcard/>
        
         </>

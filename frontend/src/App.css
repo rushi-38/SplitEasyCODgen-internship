@@ -1,6 +1,5 @@
-
-.welcomesection{
-  margin: 10px;
+.welcomesection {
+    margin: 10px;
 }
 
 .summary-cards {
@@ -42,19 +41,19 @@
 }
 
 .total-expense {
-    
+
     color: #0D6EFD;
     border: 1px solid #B8D8FF;
 }
 
 .you-owe {
-    
+
     color: #DC3545;
     border: 1px solid #FFC5CB;
 }
 
 .you-are-owed {
-  
+
     color: #198754;
     border: 1px solid #B8F0CE;
 }
@@ -80,7 +79,7 @@
     flex-shrink: 0;
     border: 1px solid #e0e0e0;
     background: #ffffff;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .group-card h4 {
@@ -168,4 +167,22 @@
     width: 100%;
     padding: 10px;
     border-radius: 12px;
+    color: black;
+}
+
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    gap: 15px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
 }
