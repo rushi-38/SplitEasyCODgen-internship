@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "../App.css";
 
 function Groups() {
@@ -35,7 +36,7 @@ function Groups() {
             {/* Heading */}
             <div className="groups-heading d-flex justify-content-between align-items-center">
                 <h5>My Groups</h5>
-                <span>View All <i className="bi bi-arrow-right"></i></span>
+                <Link className="text-decoration-none text-dark"to="/groups">View all<i className="bi bi-arrow-right"></i></Link>
             </div>
 
             {/* Group Cards */}
