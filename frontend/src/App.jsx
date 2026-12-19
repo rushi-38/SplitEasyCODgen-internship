@@ -7,7 +7,11 @@ import Footer from "./dashboard/footer";
 import Creategroup from "./group/creategroup";
 import Joingroup from "./group/joingroup";
 import Profile from "./user/profile";
-
+import Editprofileform from "./user/editprofileform";
+import Resetpassword from "./user/resetpassword";
+import Forgotpassword from "./user/forgotpassword";
+import GroupDetails from "./group/GroupDetails ";
+import Addpage from "./add/addpage";
 function App() {
     return (
         <BrowserRouter>
@@ -19,6 +23,11 @@ function App() {
                 <Route path="/creategroup" element={<Creategroup />} />
                 <Route path="/joingroup" element={<Joingroup />} />
                 <Route path="/profile" element={<Profile/>}/>
+                <Route path="/editform" element={<Editprofileform/>}/>
+                <Route path="/resetpassword" element={<Resetpassword/>}/>
+                <Route path="/forgotpassword" element={<Forgotpassword/>}/>
+               <Route path="/groups/:groupName" element={<GroupDetails/>} />
+                <Route path="/add-expense" element={<Addpage/>}/>
             </Routes>
 
             <Footer />
