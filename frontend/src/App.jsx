@@ -12,6 +12,7 @@ import Resetpassword from "./user/resetpassword";
 import Forgotpassword from "./user/forgotpassword";
 import GroupDetails from "./group/GroupDetails ";
 import Addpage from "./add/addpage";
+import Balancepage from "../balance/balancepage";
 function App() {
     return (
         <BrowserRouter>
@@ -28,6 +29,7 @@ function App() {
                 <Route path="/forgotpassword" element={<Forgotpassword/>}/>
                <Route path="/groups/:groupName" element={<GroupDetails/>} />
                 <Route path="/add-expense" element={<Addpage/>}/>
+                <Route path="/balances" element={<Balancepage/>}/>
             </Routes>
 
             <Footer />

@@ -25,9 +25,12 @@ function Groupcard() {
 
         }
     ];
-    return (
-        <div>
-            <div className="d-flex justify-content-between m-2">
+    return ( 
+        <div className="overflow-auto" style={{
+        height: "calc(100vh - 140px)",
+        paddingBottom: "40px"
+    }}>
+            <div className="d-flex justify-content-between m-2" >
                 <div >
                     <h4>Groups</h4>
                 </div>

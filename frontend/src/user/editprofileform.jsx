@@ -7,6 +7,7 @@ function Editprofileform() {
         name: "Rahul Sharma",
         username: "rahul_sharma",
         email: "rahul.sharma@gmail.com",
+        upiid:"Rahul@axios",
         phone: "9876543210",
         bio: "Computer Science student. Love travelling and exploring new places."
     });
@@ -20,9 +21,12 @@ function Editprofileform() {
 
     return (
         <form
-            className="needs-validation border shadow-lg rounded m-2"
+            className="needs-validation border shadow-lg rounded m-2 overflow-auto"
             onSubmit={handleSubmit}
-            noValidate
+            noValidate style={{
+        height: "calc(100vh - 140px)",
+        paddingBottom: "40px"
+    }}
         >
             {success && (
             <div className="alert alert-success mt-3" role="alert">
@@ -100,7 +104,20 @@ function Editprofileform() {
                             placeholder="Enter your phone number"
                         />
                     </div>
+ <div className="col-md-6">
+                        <label htmlFor="upiid" className="form-label">
+                            Upi-id
+                        </label>
 
+                        <input
+                            type="tel"
+                            className="form-control form-control-sm"
+                            id="upiid"
+                            value={user.upiid}
+                            placeholder="Enter your phone number"
+                            readOnly
+                        />
+                    </div>
                 </div>
 
                 {/* Bio */}
