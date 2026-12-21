@@ -13,7 +13,7 @@ function Resetpassword() {
             <div className="form-container">
 
                 {/* Current Password */}
-                <div className="mb-3">
+                <div className="mb-3 overflow-auto hide-scrollbar ">
                     <label htmlFor="currentpassword" className="form-label">
                         Current Password
                     </label>

@@ -21,7 +21,7 @@ function Editprofileform() {
 
     return (
         <form
-            className="needs-validation border shadow-lg rounded m-2 overflow-auto"
+            className=" overflow-auto hide-scrollbar needs-validation border shadow-lg rounded m-2 overflow-auto"
             onSubmit={handleSubmit}
             noValidate style={{
         height: "calc(100vh - 140px)",

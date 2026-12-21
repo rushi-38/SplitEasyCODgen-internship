@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import "../App.css";
 function Balance() {
 
     const [youAreOweds, setYouAreOweds] = useState([
@@ -102,7 +102,7 @@ function Balance() {
 
     return (
        <div
-    className="overflow-auto"
+    className="overflow-auto hide-scrollbar "
     style={{
         height: "calc(100vh - 140px)",
         paddingBottom: "40px"
@@ -113,7 +113,7 @@ function Balance() {
 
             {Remainingmembers.map((Remainingmember) => (
                 <div
-                    className="group-card ps-3 mb-2"
+                    className="group-card ps-3 mb-2 overflow-auto hide-scrollbar "
                     key={Remainingmember.id}
                     style={{ maxWidth: "500px", width: "100%" }}
                 >

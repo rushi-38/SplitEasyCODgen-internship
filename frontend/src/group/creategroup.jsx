@@ -23,7 +23,7 @@ function Creategroup() {
 
     return (
         <form
-            className="needs-validation border shadow-lg rounded mt-5 m-2 p-1"
+            className=" overflow-auto hide-scrollbar needs-validation border shadow-lg rounded mt-5 m-2 p-1"
             onSubmit={onSubmit}
             noValidate
         >

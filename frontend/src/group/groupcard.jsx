@@ -26,7 +26,7 @@ function Groupcard() {
         }
     ];
     return ( 
-        <div className="overflow-auto" style={{
+        <div className="overflow-auto hide-scrollbar " style={{
         height: "calc(100vh - 140px)",
         paddingBottom: "40px"
     }}>

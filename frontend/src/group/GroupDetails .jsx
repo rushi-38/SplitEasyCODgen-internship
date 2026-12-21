@@ -39,7 +39,7 @@ function GroupDetails() {
     (group) => group.name === groupName
 );
     return (
-        <div>
+        <div className="overflow-auto hide-scrollbar ">
 {selectedGroup.members.map((member) => (
     <div key={member.id} className="card p-3 mb-2">
         <h6>{member.name}</h6>

@@ -8,6 +8,14 @@ const userSchema = new mongoose.Schema(
             trim: true
         },
 
+        username: {
+            type: String,
+            required: true,
+            unique: true,
+            lowercase: true,
+            trim: true
+        },
+
         email: {
             type: String,
             required: true,
@@ -16,14 +24,28 @@ const userSchema = new mongoose.Schema(
             trim: true
         },
 
+        phoneNumber: {
+            type: String,
+            required: true,
+            unique: true,
+            trim: true
+        },
+
+        bio: {
+            type: String,
+            trim: true,
+            default: ""
+        },
+
         password: {
             type: String,
             required: true
         },
 
-        profileImage: {
+        upiId: {
             type: String,
-            default: ""
+            default: "",
+            trim: true
         }
     },
     {

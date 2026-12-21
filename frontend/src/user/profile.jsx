@@ -10,14 +10,14 @@ function Profile() {
         bio: "Computer Science student. Love travelling and exploring new places."
     };
     return (
-        <form className="needs-validation border shadow-lg rounded  m-2" noValidate >
+        <form className="overflow-auto hide-scrollbar needs-validation border shadow-lg rounded  m-2" noValidate >
             <div className="form-container overflow-auto" style={{
         height: "calc(100vh - 140px)",
         paddingBottom: "40px"
     }}>
 
 
-                <div className="mb-3">
+                <div className="mb-3 overflow-auto hide-scrollbar ">
                     <label htmlFor="name" className="form-label">
                         Name
                     </label>

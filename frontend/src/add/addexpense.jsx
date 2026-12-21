@@ -103,12 +103,12 @@ function AddExpense() {
 
     return (
         <form
-            className="border shadow-lg rounded m-2 mt-4"
+            className=" border shadow-lg rounded m-2 mt-4"
             onSubmit={handleSubmit}
             noValidate
         >
 
-            <div className="form-container">
+            <div className=" overflow-auto hide-scrollbar form-container">
 
                 <h4 className="text-center mb-4">
                     Add Expense

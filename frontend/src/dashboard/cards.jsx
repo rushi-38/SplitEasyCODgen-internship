@@ -7,7 +7,7 @@ function Card() {
     youAreOwed: 1300
 };
     return (
-         <div className="summary-cards  ">
+         <div className="overflow-auto hide-scrollbar summary-cards  ">
 
            
             <div className="summary-card total-expense">

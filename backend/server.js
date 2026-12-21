@@ -4,12 +4,20 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const app = express();
 const port = process.env.PORT;
+const authRoutes = require("./routes/authRoutes");
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 
 app.use(cors({
     origin: "http://localhost:5173"
 }));
 
-app.use(express.json());
+app.use("/api/auth", authRoutes);
+
+
+
 
 
 app.get("/", (req, res) => {
@@ -17,9 +25,7 @@ app.get("/", (req, res) => {
 });
 
 
-app.get("/api/data", (req, res) => {
-    res.json({ message: "GET request successful" });
-});
+
 
 
 

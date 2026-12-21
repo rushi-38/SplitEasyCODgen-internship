@@ -19,7 +19,7 @@ function Joingroup() {
         console.log("Group Code:",code);
        setCode("")
     };
-    return (<form onSubmit={onSubmit} className="needs-validation border shadow-lg rounded mt-5 m-2  " noValidate>
+    return (<form onSubmit={onSubmit} className=" overflow-auto hide-scrollbar needs-validation border shadow-lg rounded mt-5 m-2  " noValidate>
         <div className="form-container">
 
             <div className="form form-control p-2">

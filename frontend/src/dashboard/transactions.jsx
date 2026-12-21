@@ -1,5 +1,5 @@
 import "../App.css";
-
+import { Link } from "react-router-dom";
 function Transaction() {
 
     const transactions = [
@@ -51,15 +51,15 @@ function Transaction() {
     ];
 
     return (
-        <div className="transaction-section">
+        <div className=" overflow-auto hide-scrollbar transaction-section">
 
             {/* Heading */}
             <div className="transaction-heading">
                 <h5>Recent Transactions</h5>
 
-                <span>
+                <Link className="text-decoration-none text-dark"to="/alltransactions">
                     View All <i className="bi bi-arrow-right"></i>
-                </span>
+                </Link>
             </div>
 
             {/* Transactions */}

@@ -31,7 +31,7 @@ function Groups() {
     ];
 
     return (
-        <div className="groups-section pt-3">
+        <div className="groups-section pt-3 overflow-auto hide-scrollbar ">
 
             {/* Heading */}
             <div className="groups-heading d-flex justify-content-between align-items-center">

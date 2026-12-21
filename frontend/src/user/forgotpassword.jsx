@@ -22,7 +22,7 @@ function Forgotpassword() {
 
     return (
         <form
-            className="border shadow-lg rounded m-2 mt-5"
+            className="overflow-auto hide-scrollbar border shadow-lg rounded m-2 mt-5"
             onSubmit={handleSubmit}
             noValidate
         >
