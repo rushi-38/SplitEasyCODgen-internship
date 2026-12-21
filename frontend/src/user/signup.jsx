@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link ,useNavigate} from "react-router-dom";
 import API from "../api/axios";
 
 function Signup() {
@@ -61,7 +61,10 @@ function Signup() {
             if (response.data.success) {
 
                 localStorage.setItem("token", response.data.token);
-
+  localStorage.setItem(
+        "user",
+        JSON.stringify(response.data.user)
+    );
                 alert("Account created successfully!");
 
                 setUser({
@@ -72,6 +75,7 @@ function Signup() {
                     password: "",
                     confirmPassword: ""
                 });
+                Navigate("/");
             }
 
         } catch (error) {
@@ -212,7 +216,7 @@ function Signup() {
                         {loading ? "Creating Account..." : "Create Account"}
                     </button>
 
-                    <Link className="btn btn-outline-primary" to="/">
+                    <Link className="btn btn-outline-primary" to="/login">
                         Sign-in
                     </Link>
 

@@ -1,14 +1,7 @@
 import { Link } from "react-router-dom";
 
 function Profile() {
-    const user = {
-        name: "Rahul Sharma",
-        username: "rahul_sharma",
-        email: "rahul.sharma@gmail.com",
-        phone: "9876543210",
-        upiid: "Rahul@axios",
-        bio: "Computer Science student. Love travelling and exploring new places."
-    };
+    const user = JSON.parse(localStorage.getItem("user") || "null");
     return (
         <form className="overflow-auto hide-scrollbar needs-validation border shadow-lg rounded  m-2" noValidate >
             <div className="form-container overflow-auto" style={{

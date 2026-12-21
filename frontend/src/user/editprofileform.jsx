@@ -2,15 +2,9 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 
 function Editprofileform() {
+    const user = JSON.parse(localStorage.getItem("user") || "null");
     const [success, setSuccess] = useState(false);
-    const [user, setUser] = useState({
-        name: "Rahul Sharma",
-        username: "rahul_sharma",
-        email: "rahul.sharma@gmail.com",
-        upiid:"Rahul@axios",
-        phone: "9876543210",
-        bio: "Computer Science student. Love travelling and exploring new places."
-    });
+  
 
     const handleSubmit = (e) => {
         e.preventDefault();

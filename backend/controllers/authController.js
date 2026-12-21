@@ -67,7 +67,8 @@ module.exports.signup = async (req, res) => {
                 id: newUser._id,
                 name: newUser.name,
                 username: newUser.username,
-                email: newUser.email
+                email: newUser.email,
+                phone: newUser.phone
             },
             token
         });
@@ -146,7 +147,8 @@ module.exports.login = async (req, res) => {
                 id: checkuser._id,
                 name: checkuser.name,
                 username: checkuser.username,
-                email: checkuser.email
+                email: checkuser.email,
+                phone: checkuser.phone
             },
             token
         });

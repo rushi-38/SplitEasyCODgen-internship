@@ -15,6 +15,7 @@ import Addpage from "./add/addpage";
 import Balancepage from "./balance/balancepage";
 import Alltransaction from "./add/alltransaction";
 import Signup from "./user/signup";
+import Login from"./user/login";
 function App() {
     return (
         <BrowserRouter>
@@ -34,6 +35,7 @@ function App() {
                 <Route path="/balances" element={<Balancepage/>}/>
                 <Route path="/alltransactions" element={<Alltransaction/>}/>
                 <Route path="/signup" element={<Signup/>}/>
+                <Route path="/login" element={<Login/>}/>
             </Routes>
 
             <Footer />
