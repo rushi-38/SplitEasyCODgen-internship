@@ -1,6 +1,8 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const Group = require("../models/group");
+const crypto = require("crypto");
 
 module.exports.signup = async (req, res) => {
     try {
@@ -63,13 +65,13 @@ module.exports.signup = async (req, res) => {
         res.status(201).json({
             success: true,
             message: "Account created successfully",
-            user: {
-                id: newUser._id,
-                name: newUser.name,
-                username: newUser.username,
-                email: newUser.email,
-                phone: newUser.phone
-            },
+           user: {
+    id: newUser._id,
+    name: newUser.name,
+    username: newUser.username,
+    email: newUser.email,
+    phoneNumber: newUser.phoneNumber
+},
             token
         });
 
@@ -143,13 +145,13 @@ module.exports.login = async (req, res) => {
         res.status(200).json({
             success: true,
             message: "Login successful",
-            user: {
-                id: checkuser._id,
-                name: checkuser.name,
-                username: checkuser.username,
-                email: checkuser.email,
-                phone: checkuser.phone
-            },
+           user: {
+    id: checkuser._id,
+    name: checkuser.name,
+    username: checkuser.username,
+    email: checkuser.email,
+    phoneNumber: checkuser.phoneNumber
+},
             token
         });
 
@@ -164,3 +166,70 @@ module.exports.login = async (req, res) => {
     }
 };
 
+module.exports.getMyGroups = async (req, res) => {
+    try {
+        const groups = await Group.find({
+            "members.user": req.user._id
+        }).populate("members.user", "name username email");
+console.log(
+    "Groups in database:",
+    groups.map(group => group.name)
+);
+        return res.status(200).json({
+            success: true,
+            count: groups.length,
+            groups
+        });
+
+    } catch (error) {
+        console.log("Fetch Groups Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch groups"
+        });
+    }
+};
+
+
+module.exports.getGroupByName = async (req, res) => {
+    try {
+        const { groupName } = req.params;
+console.log("Group name from URL:", groupName);
+        const group = await Group.findOne({
+            name: groupName.trim().toLowerCase()
+        }).populate("members.user", "name username email");
+console.log("Group found:", group);
+        if (!group) {
+            return res.status(404).json({
+                success: false,
+                message: "Group not found"
+            });
+        }
+
+        // Check whether logged-in user belongs to this group
+        const isMember = group.members.some(
+            (member) => member.user._id.toString() === req.user._id.toString()
+        );
+
+        if (!isMember) {
+            return res.status(403).json({
+                success: false,
+                message: "You are not a member of this group"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            group
+        });
+
+    } catch (error) {
+        console.log("Get Group Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch group"
+        });
+    }
+};

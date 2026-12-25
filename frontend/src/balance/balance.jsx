@@ -139,9 +139,10 @@ function Balance() {
 
                                 <button
                                     className="btn btn-sm"
-                                    onClick={() =>
-                                        navigator.clipboard.writeText(Remainingmember.upiId)
-                                    }
+                                    onClick={() =>{
+                                        navigator.clipboard.writeText(Remainingmember.upiId);
+                                         alert(`upiId:${Remainingmember.upiId} copied`);  
+                                    }}
                                 >
                                     <i className="bi bi-copy"></i>
                                 </button>

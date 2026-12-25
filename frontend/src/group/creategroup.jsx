@@ -1,25 +1,62 @@
-import { Link } from "react-router-dom";
+import { Link ,useNavigate} from "react-router-dom";
 import { useState } from "react";
-
+import API from "../api/axios";
 function Creategroup() {
     const [groupname, setGroupname] = useState("");
     const [description, setDescription] = useState("");
     const [error, setError] = useState("");
+    const navigate = useNavigate();
+const [loading, setLoading] = useState(false);
 
-    const onSubmit = (e) => {
-        e.preventDefault();     
-        
-        if (!groupname.trim()) {
-            setError("Please enter a group name.");
-            return;        }
+  const onSubmit = async (e) => {
+    e.preventDefault();
 
-        setError("");       
-        
-        console.log("Group Name:", groupname);
-        console.log("Description:", description);  
-        setGroupname("");
-        setDescription("");
-    };
+    if (!groupname.trim()) {
+        setError("Please enter a group name.");
+        return;
+    }
+
+    setError("");
+
+    try {
+        setLoading(true);
+
+        const response = await API.post(
+            "/auth/creategroup",
+            {
+                name: groupname,
+                description: description
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("token")}`
+                }
+            }
+        );
+
+        if (response.data.success) {
+            alert("Group created successfully!");
+
+            console.log("Created Group:", response.data.group);
+
+            setGroupname("");
+            setDescription("");
+
+            navigate("/groups");
+        }
+
+    } catch (error) {
+        console.log("Group Creation Error:", error.response?.data);
+
+        setError(
+            error.response?.data?.message ||
+            "Unable to create group. Please try again."
+        );
+
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <form
@@ -75,12 +112,13 @@ function Creategroup() {
 
               
                 <div className="d-flex justify-content-between">
-                    <button
-                        type="submit"
-                        className="btn btn-dark mt-2"
-                    >
-                        Create
-                    </button>
+                  <button
+    type="submit"
+    className="btn btn-dark mt-2"
+    disabled={loading}
+>
+    {loading ? "Creating..." : "Create"}
+</button>
 
                     <Link
                         to="/groups"
