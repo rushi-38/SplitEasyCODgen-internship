@@ -463,3 +463,68 @@ module.exports.joinGroup = async (req, res) => {
         });
     }
 };
+
+// REMOVE MEMBER FROM GROUP
+module.exports.removeGroupMember = async (req, res) => {
+    try {
+        const { groupId, memberId } = req.params;
+
+        // Find group
+        const group = await Group.findById(groupId);
+
+        if (!group) {
+            return res.status(404).json({
+                success: false,
+                message: "Group not found"
+            });
+        }
+
+        // Check whether logged-in user is group admin
+        if (group.admin.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                success: false,
+                message: "Only group admin can remove members"
+            });
+        }
+
+        // Prevent admin from removing themselves
+        if (memberId === req.user._id.toString()) {
+            return res.status(400).json({
+                success: false,
+                message: "Admin cannot remove themselves"
+            });
+        }
+
+        // Check whether member exists
+        const memberExists = group.members.some(
+            member => member.user.toString() === memberId
+        );
+
+        if (!memberExists) {
+            return res.status(404).json({
+                success: false,
+                message: "Member not found in this group"
+            });
+        }
+
+        // Remove member
+        group.members = group.members.filter(
+            member => member.user.toString() !== memberId
+        );
+
+        await group.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Member removed successfully"
+        });
+
+    } catch (error) {
+        console.log("Remove Member Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to remove member"
+        });
+    }
+};

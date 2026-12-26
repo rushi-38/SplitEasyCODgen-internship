@@ -8,7 +8,13 @@ function GroupDetails() {
     const [selectedGroup, setSelectedGroup] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+const currentUserId = JSON.parse(localStorage.getItem("user"))?.id;
 
+const currentMember = selectedGroup.members.find(
+    (member) => member.user._id === currentUserId
+);
+
+const isAdmin = currentMember?.role === "admin";
     useEffect(() => {
         const fetchGroup = async () => {
             try {
@@ -94,18 +100,18 @@ function GroupDetails() {
                                         Pending
                                     </span>
                                 </td>
-                                <td>
-                                    {member.role == "admin" && (
-                                        <button
-                                            className="btn btn-danger btn-sm"
-                                            onClick={() =>
-                                                console.log("Delete member:", member.user._id)
-                                            }
-                                        >
-                                            <i className="bi bi-trash"></i>
-                                        </button>
-                                    )}
-                                </td>
+   <td>
+    {isAdmin &&
+        member.role !== "admin" &&
+        member.user._id !== currentUserId && (
+            <button
+                className="btn btn-danger btn-sm"
+                onClick={() => handleDeleteMember(member.user._id)}
+            >
+                <i className="bi bi-trash"></i>
+            </button>
+        )}
+</td>
                             </tr>
                         ))}
                     </tbody>
