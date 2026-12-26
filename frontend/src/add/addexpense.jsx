@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import API from "../api/axios";
 
 function AddExpense() {
 
@@ -14,105 +15,210 @@ function AddExpense() {
     });
 
     const [selectedMembers, setSelectedMembers] = useState([]);
+    const [groups, setGroups] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
 
-    // Sample groups
-    const groups = [
-        {
-            id: 1,
-            name: "Hostel Roommates",
-            members: ["Rahul", "Amit", "Priya", "You"]
-        },
-        {
-            id: 2,
-            name: "Goa Trip",
-            members: ["Rahul", "Amit", "Sneha", "You"]
-        },
-        {
-            id: 3,
-            name: "College Friends",
-            members: ["Priya", "Amit", "Sneha", "You"]
-        }
-    ];
+    // Fetch user's groups
+    useEffect(() => {
+
+        const fetchGroups = async () => {
+            try {
+                const response = await API.get("/auth/groups", {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem("token")}`
+                    }
+                });
+
+                if (response.data.success) {
+                    setGroups(response.data.groups);
+                }
+
+            } catch (error) {
+                console.log("Fetch Groups Error:", error.response?.data);
+
+                setError(
+                    error.response?.data?.message || "Unable to fetch groups"
+                );
+
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchGroups();
+
+    }, []);
 
     // Find selected group
     const selectedGroup = groups.find(
-        (group) => group.name === expense.group
+        (group) => group._id === expense.group
     );
 
     // Handle input changes
     const handleChange = (e) => {
         const { name, value } = e.target;
 
-        setExpense({
-            ...expense,
-            [name]: value
-        });
+        setExpense((prev) => ({
+            ...prev,
+            [name]: value,
+            ...(name === "group" ? { paidBy: "" } : {})
+        }));
 
         if (name === "group") {
-            setExpense({
-                ...expense,
-                group: value,
-                paidBy: ""
-            });
             setSelectedMembers([]);
         }
+
+        setError("");
+        setSuccess("");
     };
 
     // Handle member selection
-    const handleMemberChange = (member) => {
+    const handleMemberChange = (memberId) => {
         setSelectedMembers((prev) =>
-            prev.includes(member)
-                ? prev.filter((item) => item !== member)
-                : [...prev, member]
+            prev.includes(memberId)
+                ? prev.filter((item) => item !== memberId)
+                : [...prev, memberId]
         );
+
+        setError("");
     };
 
-    // Calculate equal split
-    const splitAmount = selectedMembers.length > 0 && expense.amount
-        ? (Number(expense.amount) / selectedMembers.length).toFixed(2)
-        : "0.00";
+    // Calculate equal split preview
+    const splitAmount =
+        selectedMembers.length > 0 && expense.amount
+            ? (Number(expense.amount) / selectedMembers.length).toFixed(2)
+            : "0.00";
 
     // Submit form
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!expense.title.trim() || !expense.amount || !expense.group || !expense.paidBy || selectedMembers.length === 0) {
-            alert("Please fill all required fields and select members.");
+        setError("");
+        setSuccess("");
+
+        const totalAmount = Number(expense.amount);
+
+        if (
+            !expense.title.trim() ||
+            !Number.isFinite(totalAmount) ||
+            totalAmount <= 0 ||
+            !expense.group ||
+            !expense.paidBy ||
+            selectedMembers.length === 0 ||
+            !expense.date
+        ) {
+            setError("Please fill all required fields and select members.");
             return;
         }
 
-        console.log("Expense Details:", {
-            ...expense,
-            selectedMembers
-        });
+        if (expense.splitType !== "Equal") {
+            setError("Only equal splitting is currently supported.");
+            return;
+        }
 
-        alert("Expense added successfully!");
+        try {
+            setSubmitting(true);
 
-        setExpense({
-            title: "",
-            amount: "",
-            group: "",
-            paidBy: "",
-            date: new Date().toISOString().split("T")[0],
-            splitType: "Equal",
-            description: ""
-        });
+            // Prepare data for backend
+            const expenseData = {
+                group: expense.group,
+                title: expense.title.trim(),
+                amount: totalAmount,
+                paidBy: expense.paidBy,
 
-        setSelectedMembers([]);
+                // Backend expects an array of user IDs
+                splitAmong: selectedMembers,
+
+                // Frontend date maps to backend expenseDate
+                expenseDate: expense.date,
+
+                splitType: expense.splitType,
+                description: expense.description.trim()
+            };
+
+            // Send expense to backend
+            const response = await API.post(
+                "/auth/expenses",
+                expenseData,
+                {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem("token")}`
+                    }
+                }
+            );
+
+            if (response.data.success) {
+
+                setSuccess("Expense added successfully!");
+
+                // Reset form
+                setExpense({
+                    title: "",
+                    amount: "",
+                    group: "",
+                    paidBy: "",
+                    date: new Date().toISOString().split("T")[0],
+                    splitType: "Equal",
+                    description: ""
+                });
+
+                setSelectedMembers([]);
+            }
+
+        } catch (error) {
+
+            console.log("Add Expense Error:", error.response?.data);
+
+            setError(
+                error.response?.data?.message ||
+                "Unable to add expense. Please try again."
+            );
+
+        } finally {
+            setSubmitting(false);
+        }
     };
+
+    // Loading state
+    if (loading) {
+        return <p>Loading groups...</p>;
+    }
+
+    // Fetch error
+    if (error && groups.length === 0) {
+        return <p className="text-danger">{error}</p>;
+    }
 
     return (
         <form
-            className=" border shadow-lg rounded m-2 mt-4"
+            className="border shadow-lg rounded m-2 mt-4"
             onSubmit={handleSubmit}
+            style={{ paddingBottom: "140px" }}
             noValidate
         >
 
-            <div className=" overflow-auto hide-scrollbar form-container">
+            <div className="overflow-auto hide-scrollbar form-container">
 
                 <h4 className="text-center mb-4">
                     Add Expense
                 </h4>
+
+                {/* Success Message */}
+                {success && (
+                    <div className="alert alert-success">
+                        {success}
+                    </div>
+                )}
+
+                {/* Error Message */}
+                {error && (
+                    <div className="alert alert-danger">
+                        {error}
+                    </div>
+                )}
 
                 {/* Expense Title */}
                 <div className="mb-3">
@@ -166,10 +272,11 @@ function AddExpense() {
                         <option value="">Choose Group</option>
 
                         {groups.map((group) => (
-                            <option key={group.id} value={group.name}>
+                            <option key={group._id} value={group._id}>
                                 {group.name}
                             </option>
                         ))}
+
                     </select>
                 </div>
 
@@ -190,10 +297,14 @@ function AddExpense() {
                         <option value="">Select Member</option>
 
                         {selectedGroup?.members.map((member) => (
-                            <option key={member} value={member}>
-                                {member}
+                            <option
+                                key={member.user._id}
+                                value={member.user._id}
+                            >
+                                {member.user.name}
                             </option>
                         ))}
+
                     </select>
                 </div>
 
@@ -227,8 +338,15 @@ function AddExpense() {
                         onChange={handleChange}
                     >
                         <option value="Equal">Equal Split</option>
-                        <option value="Unequal">Unequal Split</option>
-                        <option value="Percentage">Percentage Split</option>
+
+                        <option value="Unequal" disabled>
+                            Unequal Split (Coming Soon)
+                        </option>
+
+                        <option value="Percentage" disabled>
+                            Percentage Split (Coming Soon)
+                        </option>
+
                     </select>
                 </div>
 
@@ -241,21 +359,25 @@ function AddExpense() {
                         </label>
 
                         {selectedGroup.members.map((member) => (
-                            <div className="form-check" key={member}>
-
+                            <div
+                                className="form-check"
+                                key={member.user._id}
+                            >
                                 <input
                                     type="checkbox"
                                     className="form-check-input"
-                                    id={member}
-                                    checked={selectedMembers.includes(member)}
-                                    onChange={() => handleMemberChange(member)}
+                                    id={member.user._id}
+                                    checked={selectedMembers.includes(member.user._id)}
+                                    onChange={() =>
+                                        handleMemberChange(member.user._id)
+                                    }
                                 />
 
                                 <label
                                     className="form-check-label"
-                                    htmlFor={member}
+                                    htmlFor={member.user._id}
                                 >
-                                    {member}
+                                    {member.user.name}
                                 </label>
 
                             </div>
@@ -285,6 +407,7 @@ function AddExpense() {
                         onChange={handleChange}
                         placeholder="Add expense details..."
                     />
+
                 </div>
 
                 {/* Buttons */}
@@ -300,13 +423,15 @@ function AddExpense() {
                     <button
                         type="submit"
                         className="btn btn-dark"
+                        disabled={submitting}
                     >
-                        Add Expense
+                        {submitting ? "Saving..." : "Add Expense"}
                     </button>
 
                 </div>
 
             </div>
+
         </form>
     );
 }

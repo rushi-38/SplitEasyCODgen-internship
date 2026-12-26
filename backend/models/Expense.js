@@ -8,10 +8,16 @@ const expenseSchema = new mongoose.Schema(
             required: true
         },
 
-        description: {
+        title: {
             type: String,
             required: true,
             trim: true
+        },
+
+        description: {
+            type: String,
+            trim: true,
+            default: ""
         },
 
         amount: {
@@ -40,7 +46,19 @@ const expenseSchema = new mongoose.Schema(
                     min: 0
                 }
             }
-        ]
+        ],
+
+        expenseDate: {
+            type: Date,
+            required: true,
+            default: Date.now
+        },
+
+        splitType: {
+            type: String,
+            enum: ["Equal", "Unequal", "Percentage"],
+            default: "Equal"
+        }
     },
     { timestamps: true }
 );

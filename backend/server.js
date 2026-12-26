@@ -15,22 +15,9 @@ app.use(cors({
 }));
 
 app.use("/api/auth", authRoutes);
-
-
-
-
-
 app.get("/", (req, res) => {
     res.send("SplitEasy API is running!");
 });
-
-
-
-
-
-
-
-
 async function startServer() {
 
     try {
